@@ -15,3 +15,11 @@ General rules:
     ```
 * Inputs in `train_internal()` / `predict_internal()` are always given by-reference, so if any R6 objects are modified, they must be cloned before. This is *not* the case for `train_task`, `train_dt`, ... in PipeOpTaskPreproc[Simple]: The PipeOpTaskPreproc[Simple] takes care of cloning so Tasks/data.tables can be modified in-place.
 * PipeOpTaskPreproc[Simple] `$state` must always be a named list; The machinery in PipeOpTaskPreproc[Simple] adds a few slots: `$affected_cols`, `$intasklayout`, `$outtasklayout`, `$dt_columns` (only if `train_task`/`predict_task`/`get_state`/`transform` are not overwritten). Therefore, these names are "reserved" and should not be set by the class inheriting by `PipeOpTaskPreproc[Simple]`. Even though `PipeOp` `$state` can be anything, it is recommended to also keep it a named list.
+* Every change done by the `$train()` method must be reflected by the `$state` variable. I.e.
+    ```r
+    po2 = po1$clone(deep = TRUE)
+    po1$train(input)
+    po2$state = po1$state
+    po1 = po1$clone(deep = TRUE)
+    ```
+    must leave `po1` and `po2` identical. (The last `clone` call is necessary to mirror effects done by `po2 = po1$clone()`)

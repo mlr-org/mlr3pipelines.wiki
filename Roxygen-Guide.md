@@ -13,6 +13,8 @@ Some `mlr3pipelines` specific rules when documenting `PipeOp`s:
 
 Some amendments and clarifications:
 
+* Do not forget the colon (":") after `@section` titles!
+
 ### Typename Format (`<TYPENAME>`) 
 * S3 / R6 etc. classes are named in backticks, the topmost class only. Links to all classes that are not in R base.
     ```

@@ -43,13 +43,13 @@ Some amendments and clarifications:
     ```
     [`data.table`] with columns `name` (`character`), `constructor` (`list` of `R6ClassGenerator`)
     ```
-* Alternatives are separated by vertical bars `|` and possibly put in parentheses if not in a method description
+* Alternatives are separated by vertical bars `|` and possibly put in parentheses if necessary to avoid confusion.
     ```
-    (`character(1)` | `NULL`)
+    `numeric` | `NULL`
     ```
     But:
     ```
-    (`character`, `numeric` | `NULL`) -> `self`
+    `list` of (`character(1)` | `NULL`)
     ```
 * Special type `any` for no type specification
     ```

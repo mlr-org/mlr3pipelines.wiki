@@ -23,3 +23,12 @@ General rules:
     po1 = po1$clone(deep = TRUE)
     ```
     must leave `po1` and `po2` identical. (The last `clone` call is necessary to mirror effects done by `po2 = po1$clone()`)
+* `$predict()` must be idempotent, i.e.
+    ```r
+    po2 = po1$clone(deep = TRUE)
+    po1$predict(input1)
+    po1$predict(input2)
+    po2$predict(input3)
+    po1 = po1$clone(deep = TRUE)
+    ```
+    must leave `po1` and `po2` identical. (The last `clone` call for the same reason as above.)

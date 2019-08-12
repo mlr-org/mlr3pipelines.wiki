@@ -82,13 +82,13 @@ Used for methods of R6 classes. Always listed in an unnumbered list. First line:
 
 Functions without input ("nullary functions") have `()` in-type, functions that return `invisible(NULL)` (e.g. `print`, `plot`) have `` `NULL` `` return type. Methods that modify the R6 object itself (mutators) return `self`.
 ```
-* nop()\cr
+* `nop()`\cr
   () -> `NULL`\cr
   Do nothing.
-* non_nop(id, names = c("Bert", "Ruediger"), attributes = list())\cr
+* `non_nop(id, names = c("Bert", "Ruediger"), attributes = list())`\cr
   (`character(1)` | `NULL`, `character`, named `list`) -> [`data.table`] with columns `id` (`character`), `state` (`list` of `any`)\cr
   Does something and returns the `data.table` of the results.
-* reset()\cr
+* `reset()`\cr
   () -> `self`
   Resets the object.
 ```

@@ -25,7 +25,7 @@ Some amendments and clarifications:
     `character(2)`
     `numeric`
     ```
-* Numbers that should be integer numbers should be `integer()`/`integer(n)` even if integer numbers of type `numeric` are accepted.
+* Numbers that should be integer numbers should be `integer`/`integer(n)` even if integer numbers of type `numeric` are accepted.
     ```
     `integer`
     `integer(7)`

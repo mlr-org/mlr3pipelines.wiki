@@ -105,7 +105,7 @@ comments are in `<!-- -->`.
 ```
 1. No additional fields; mention only superclasses that introduce fields:
     ```xml
-    #' Only fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
+    #' Fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
     ```
 2. new fields introduced:
     ```xml
@@ -119,7 +119,7 @@ comments are in `<!-- -->`.
 ```
 1. no additional methods:
     ```xml
-    #' Only methods inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
+    #' Methods inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
     ```
 2. additional methods introduced:
     ```xml

@@ -98,7 +98,8 @@ comments are in `<!-- -->`.
 ```xml
 #'
 #' @section Internals:
-#' Some internal notes. Interesting to developers working on the class, or powerusers encountering edge cases.
+#' Some internal notes. Interesting to developers working on
+#' the class, or powerusers encountering edge cases.
 #'
 #' @section Fields:
 ```

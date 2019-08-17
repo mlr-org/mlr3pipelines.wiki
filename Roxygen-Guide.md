@@ -1,5 +1,125 @@
 See [the mlr3 Roxygen Guide](https://github.com/mlr-org/mlr3/wiki/Roxygen-Guide) for most rules.
 
+Table of Contents:
+* **[Example Pipeop Doc](#example-pipeop-doc)**
+* **[`mlr3pipelines`-Specific Slots](#mlr3pipelines-specific-slots)**
+* **[Roxygen Guide Amendments](#roxygen-guide-amendments)**
+
+## Example Pipeop Doc
+
+comments are in `{{}}`.
+
+```r
+#' @title PipeOpClassName {{= the name of the class}}
+#'
+#' @usage NULL
+#' @name mlr_pipeops_defaultid {{'defaultid' is the same as in > mlr_pipeops$get("defaultid")}}
+#' @format [`R6Class`] object inheriting from [`PipeOpTaskPreprocSimple`]/[`PipeOpTaskPreproc`]/[`PipeOp`]. {{The whole inheritance chain}}
+#'
+#' @description
+#' Long form description. This gives a good overview what the [`PipeOp`] is good for.
+#' Here, like everywhere, we set links to other concepts such as [`Learner`][mlr3::Learner]s,
+#' [`Task`][mlr3::Task]s, or [`Filter`][mlr3filters::Filter]s if they come up.
+#'
+#' @section Construction:
+#' ```
+#' PipeOpClassName$new(argument, id = "defaultid", param_vals = list())
+#' ```
+#'
+#' * `argument` :: `numeric(1)`\cr {{example argument}}
+#'   Example argument, type is `numeric(1)`.
+#" * `id` :: `character(1)`\cr  {{this is always present}}
+#'   Identifier of resulting object, default `"defaultid"`. {{Exceptions are things like PipeOpLearner or PipeOpFilter, see there}}
+#' * `param_vals` :: named `list`\cr  {{this is always present}}
+#'   List of hyperparameter settings, overwriting the hyperparameter settings that would otherwise be set during construction. Default `list()`.
+#'
+#' @section State:
+```
+1. no state, no inheritance
+    ```r
+    #' The `$state` is left empty (`list()`).
+    ```
+2. no inheritance, state contains information
+    ```r
+    #' The `$state` is a named `list` with the following elements:
+    #' * `scores` :: named `numeric`\cr {{example slot}}
+    #'   Scores calculated for all features of the training [`Task`][mlr3::Task] which are being used...
+    ```
+3. inheriting, but nothing is in the state. note we just mention `PipeOpTaskPreproc`, not `PipeOp`, because `PipeOp` does nothing to the `$state`:
+    ```r
+    #' The `$state` is a named `list` with the `$state` elements inherited from [`PipeOpTaskPreproc`].
+    ```
+4. inheriting, with additional state items:
+    ```r
+    #' The `$state` is a named `list` with the `$state` elements inherited from [`PipeOpTaskPreproc`], as well as:
+    #' * `scores` :: named `numeric`\cr {{example slot}}
+    #'   Scores calculated for all features of the training [`Task`][mlr3::Task] which are being used...
+    ```
+```r
+#'
+#' @section Parameters:
+```
+1. No parameters:
+    ```r
+    #' [`PipeOpClassName`] has no parameters.
+    ```
+2. Parameters, no inheritance:
+    ```r
+    #' * `selection` :: `numeric(1)` | `character(1)`\cr {{example parameter}}
+    #'   Selection of branching path to take. Is a `ParamInt` if the `options` parameter...
+    ```
+3. Inheritance, no additional parameters; only mention classes that actually introduce parameters:
+    ```r
+    #' The parameters are the parameters inherited from the [`PipeOpSuperclass`]/[`PipeOpSuperSuperSuperclass`].
+    ```
+4. Inheritance, as well as additional parameters;  only mention classes that actually introduce parameters:
+    ```r
+    #' The parameters are the parameters inherited from the [`PipeOpTaskPreproc`], as well as:
+    #' * `selection` :: `numeric(1)` | `character(1)`\cr {{example parameter}}
+    #'   Selection of branching path to take. Is a `ParamInt` if the `options` parameter...
+    ```
+```r
+#'
+#' @section Internals:
+#' Some internal notes. Interesting to developers working on the class, or powerusers encountering edge cases.
+#'
+#' @section Fields:
+```
+1. No additional fields; mention only superclasses that introduce fields:
+    ```r
+    #' Only fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
+    ```
+2. new fields introduced:
+    ```r
+    #' Fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`], as well as:
+    #' * `learner`  :: [`Learner`][mlr3::Learner]\cr {{example field}}
+    #'   [`Learner`][mlr3::Learner] that is being wrapped. Read-only.
+    ```
+```r
+#'
+#' @section Methods:
+```
+1. no additional methods:
+    ```r
+    #' Only methods inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
+    ```
+2. additional methods introduced:
+    ```r
+    #' Methods inherited from [`PipeOp`], as well as:
+    #' * `weighted_avg_prediction(inputs, weights, row_ids, truth)`\cr  {{example method}}
+    #'   (`list` of [`Prediction`][mlr3::Prediction], `numeric`, `integer` | `character`, `list`) -> `NULL`\cr
+    #'   Create [`Prediction`][mlr3::Prediction]s that correspond to the weighted average...
+    ```
+```r
+#'
+#' @examples
+#' # The following copies the output of 'scale' automatically to both
+#' Some examples. Make sure to import() or :: if you use things from mlr3
+#' @family PipeOps
+#' @include PipeOp.R {{may instead be PipeOpTaskPreproc.R if inheriting from there}}
+#' @export
+```
+
 ## `mlr3pipelines`-Specific Slots
 
 Some `mlr3pipelines` specific rules when documenting `PipeOp`s:

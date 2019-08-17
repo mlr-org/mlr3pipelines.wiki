@@ -7,78 +7,95 @@ Table of Contents:
 
 ## Example Pipeop Doc
 
-comments are in `{{}}`.
+comments are in `<!-- -->`.
 
-```r
-#' @title PipeOpClassName {{= the name of the class}}
+```xml
+#' @title PipeOpClassName <!--the name of the class-->
 #'
 #' @usage NULL
-#' @name mlr_pipeops_defaultid {{'defaultid' is the same as in > mlr_pipeops$get("defaultid")}}
-#' @format [`R6Class`] object inheriting from [`PipeOpTaskPreprocSimple`]/[`PipeOpTaskPreproc`]/[`PipeOp`]. {{The whole inheritance chain}}
+#' @name mlr_pipeops_defaultid <!--'defaultid' is the 
+#'   same as in > mlr_pipeops$get("defaultid")-->
+#' @format [`R6Class`] object inheriting from 
+#' [`PipeOpTaskPreprocSimple`]/[`PipeOpTaskPreproc`]/[`PipeOp`].
+#' <!--The whole inheritance chain-->
 #'
 #' @description
-#' Long form description. This gives a good overview what the [`PipeOp`] is good for.
-#' Here, like everywhere, we set links to other concepts such as [`Learner`][mlr3::Learner]s,
-#' [`Task`][mlr3::Task]s, or [`Filter`][mlr3filters::Filter]s if they come up.
+#' Long form description. This gives a good overview what the
+#' [`PipeOp`] is good for. Here, like everywhere, we set links
+#' to other concepts such as [`Learner`][mlr3::Learner]s, 
+#' [`Task`][mlr3::Task]s, or [`Filter`][mlr3filters::Filter]s if
+#' they come up.
 #'
 #' @section Construction:
 #' ```
 #' PipeOpClassName$new(argument, id = "defaultid", param_vals = list())
 #' ```
 #'
-#' * `argument` :: `numeric(1)`\cr {{example argument}}
+#' * `argument` :: `numeric(1)`\cr <!--example argument-->
 #'   Example argument, type is `numeric(1)`.
-#" * `id` :: `character(1)`\cr  {{this is always present}}
-#'   Identifier of resulting object, default `"defaultid"`. {{Exceptions are things like PipeOpLearner or PipeOpFilter, see there}}
-#' * `param_vals` :: named `list`\cr  {{this is always present}}
-#'   List of hyperparameter settings, overwriting the hyperparameter settings that would otherwise be set during construction. Default `list()`.
+#" * `id` :: `character(1)`\cr  <!--this is always present-->
+#'   Identifier of resulting object, default `"defaultid"`.
+#'   <!--Exceptions are things like PipeOpLearner or PipeOpFilter,
+#'     see there-->
+#' * `param_vals` :: named `list`\cr  <!--this is always present-->
+#'   List of hyperparameter settings, overwriting the
+#'   hyperparameter settings that would otherwise be set during
+#'   construction. Default `list()`.
 #'
 #' @section State:
 ```
 1. no state, no inheritance
-    ```r
+    ```xml
     #' The `$state` is left empty (`list()`).
     ```
 2. no inheritance, state contains information
-    ```r
+    ```xml
     #' The `$state` is a named `list` with the following elements:
-    #' * `scores` :: named `numeric`\cr {{example slot}}
-    #'   Scores calculated for all features of the training [`Task`][mlr3::Task] which are being used...
+    #' * `scores` :: named `numeric`\cr <!--example slot-->
+    #'   Scores calculated for all features of the training
+    #'   [`Task`][mlr3::Task] which are being used...
     ```
 3. inheriting, but nothing is in the state. note we just mention `PipeOpTaskPreproc`, not `PipeOp`, because `PipeOp` does nothing to the `$state`:
-    ```r
-    #' The `$state` is a named `list` with the `$state` elements inherited from [`PipeOpTaskPreproc`].
+    ```xml
+    #' The `$state` is a named `list` with the `$state` elements
+    #'   inherited from [`PipeOpTaskPreproc`].
     ```
 4. inheriting, with additional state items:
-    ```r
-    #' The `$state` is a named `list` with the `$state` elements inherited from [`PipeOpTaskPreproc`], as well as:
-    #' * `scores` :: named `numeric`\cr {{example slot}}
-    #'   Scores calculated for all features of the training [`Task`][mlr3::Task] which are being used...
+    ```xml
+    #' The `$state` is a named `list` with the `$state` elements
+    #'   inherited from [`PipeOpTaskPreproc`], as well as:
+    #' * `scores` :: named `numeric`\cr <!--example slot-->
+    #'   Scores calculated for all features of the training
+    #'   [`Task`][mlr3::Task] which are being used...
     ```
-```r
+```xml
 #'
 #' @section Parameters:
 ```
 1. No parameters:
-    ```r
+    ```xml
     #' [`PipeOpClassName`] has no parameters.
     ```
 2. Parameters, no inheritance:
-    ```r
-    #' * `selection` :: `numeric(1)` | `character(1)`\cr {{example parameter}}
-    #'   Selection of branching path to take. Is a `ParamInt` if the `options` parameter...
+    ```xml
+    #' * `selection` :: `numeric(1)` | `character(1)`\cr
+    #'   Selection of branching path to take. Is a `ParamInt`
+    #'   if the `options` parameter...
     ```
 3. Inheritance, no additional parameters; only mention classes that actually introduce parameters:
-    ```r
-    #' The parameters are the parameters inherited from [`PipeOpSuperclass`]/[`PipeOpSuperSuperSuperclass`].
+    ```xml
+    #' The parameters are the parameters inherited from
+    #' [`PipeOpSuperclass`]/[`PipeOpSuperSuperSuperclass`].
     ```
 4. Inheritance, as well as additional parameters;  only mention classes that actually introduce parameters:
-    ```r
-    #' The parameters are the parameters inherited from [`PipeOpTaskPreproc`], as well as:
-    #' * `selection` :: `numeric(1)` | `character(1)`\cr {{example parameter}}
-    #'   Selection of branching path to take. Is a `ParamInt` if the `options` parameter...
+    ```xml
+    #' The parameters are the parameters inherited from
+    #' [`PipeOpTaskPreproc`], as well as:
+    #' * `selection` :: `numeric(1)` | `character(1)`\cr
+    #'   Selection of branching path to take. Is a `ParamInt`
+    #'   if the `options` parameter...
     ```
-```r
+```xml
 #'
 #' @section Internals:
 #' Some internal notes. Interesting to developers working on the class, or powerusers encountering edge cases.
@@ -86,37 +103,40 @@ comments are in `{{}}`.
 #' @section Fields:
 ```
 1. No additional fields; mention only superclasses that introduce fields:
-    ```r
+    ```xml
     #' Only fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
     ```
 2. new fields introduced:
-    ```r
+    ```xml
     #' Fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`], as well as:
-    #' * `learner`  :: [`Learner`][mlr3::Learner]\cr {{example field}}
+    #' * `learner`  :: [`Learner`][mlr3::Learner]\cr <!--example field-->
     #'   [`Learner`][mlr3::Learner] that is being wrapped. Read-only.
     ```
-```r
+```xml
 #'
 #' @section Methods:
 ```
 1. no additional methods:
-    ```r
+    ```xml
     #' Only methods inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
     ```
 2. additional methods introduced:
-    ```r
+    ```xml
     #' Methods inherited from [`PipeOp`], as well as:
-    #' * `weighted_avg_prediction(inputs, weights, row_ids, truth)`\cr  {{example method}}
-    #'   (`list` of [`Prediction`][mlr3::Prediction], `numeric`, `integer` | `character`, `list`) -> `NULL`\cr
-    #'   Create [`Prediction`][mlr3::Prediction]s that correspond to the weighted average...
+    #' * `weighted_avg_prediction(inputs, weights, row_ids, truth)`\cr
+    #'   (`list` of [`Prediction`][mlr3::Prediction], `numeric`,
+    #'     `integer` | `character`, `list`) -> `NULL`\cr
+    #'   Create [`Prediction`][mlr3::Prediction]s that correspond to
+    #'   the weighted average...
     ```
-```r
+```xml
 #'
 #' @examples
 #' # The following copies the output of 'scale' automatically to both
-#' Some examples. Make sure to import() or :: if you use things from mlr3
+#' Some examples. Make sure to import() or :: if you use mlr3 things
 #' @family PipeOps
-#' @include PipeOp.R {{may instead be PipeOpTaskPreproc.R if inheriting from there}}
+#' @include PipeOp.R <!--may instead be PipeOpTaskPreproc.R if
+#'   inheriting from there-->
 #' @export
 ```
 

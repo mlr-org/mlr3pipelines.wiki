@@ -70,11 +70,11 @@ comments are in `{{}}`.
     ```
 3. Inheritance, no additional parameters; only mention classes that actually introduce parameters:
     ```r
-    #' The parameters are the parameters inherited from the [`PipeOpSuperclass`]/[`PipeOpSuperSuperSuperclass`].
+    #' The parameters are the parameters inherited from [`PipeOpSuperclass`]/[`PipeOpSuperSuperSuperclass`].
     ```
 4. Inheritance, as well as additional parameters;  only mention classes that actually introduce parameters:
     ```r
-    #' The parameters are the parameters inherited from the [`PipeOpTaskPreproc`], as well as:
+    #' The parameters are the parameters inherited from [`PipeOpTaskPreproc`], as well as:
     #' * `selection` :: `numeric(1)` | `character(1)`\cr {{example parameter}}
     #'   Selection of branching path to take. Is a `ParamInt` if the `options` parameter...
     ```

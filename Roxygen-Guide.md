@@ -105,11 +105,11 @@ comments are in `<!-- -->`.
 ```
 1. No additional fields; mention only superclasses that introduce fields:
     ```xml
-    #' Fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
+    #' Only fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`].
     ```
 2. new fields introduced:
     ```xml
-    #' Fields inherited from [`PipeOpTaskPreproc`]/[`PipeOp`], as well as:
+    #' Only methods inherited from [`PipeOpTaskPreproc`]/[`PipeOp`], as well as:
     #' * `learner`  :: [`Learner`][mlr3::Learner]\cr <!--example field-->
     #'   [`Learner`][mlr3::Learner] that is being wrapped. Read-only.
     ```

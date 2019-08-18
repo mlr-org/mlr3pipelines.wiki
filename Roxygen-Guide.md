@@ -53,12 +53,18 @@ comments are in `<!-- -->`.
     #' `outnum` construction argument, named `"output1"`, `"output2"`, ...;
     #' producing `NULL` during training and a [`Prediction`][mlr3::Prediction]
     #' during prediction.
+    #'
+    #' The output is the <!-- describe how the output is computed,
+    #' during train and predict -->
     ```
 2. inheritance
     ```xml
     #' Input and output channels are inherited from [`PipeOpTaskPreproc`]
     #' <!-- Don't mention PipeOpTaskPreprocSimple because it does not
     #'   introduce any changes to channels! -->
+    #'
+    #' The output is the <!-- describe how the output is computed,
+    #' during train and predict -->
     ```
 ```xml
 #'

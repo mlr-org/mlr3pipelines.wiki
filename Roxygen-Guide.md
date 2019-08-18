@@ -47,7 +47,7 @@ comments are in `<!-- -->`.
 1. no inheritance, or behaviour different from inheritance:
     ```xml
     #' [`PipeOpClassName`] has one input channel named `"input"`,
-    #' taking a [`Task`][mlr3::Task] during training and prediction.
+    #' taking a [`Task`][mlr3::Task] both during training and prediction.
     #'
     #' [`PipeOpClassName`] has multiple output channels depending on the
     #' `outnum` construction argument, named `"output1"`, `"output2"`, ...;

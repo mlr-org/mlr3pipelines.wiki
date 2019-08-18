@@ -110,6 +110,8 @@ comments are in `<!-- -->`.
     #' * `selection` :: `numeric(1)` | `character(1)`\cr
     #'   Selection of branching path to take. Is a `ParamInt`
     #'   if the `options` parameter...
+    #'   Initialized to -1. <!-- do not say "Default" for parameters
+    #'   that are merely initialized to a value. -->
     ```
 3. Inheritance, no additional parameters; only mention classes that actually introduce parameters:
     ```xml
@@ -123,6 +125,7 @@ comments are in `<!-- -->`.
     #' * `selection` :: `numeric(1)` | `character(1)`\cr
     #'   Selection of branching path to take. Is a `ParamInt`
     #'   if the `options` parameter...
+    #'   Initialized to 0.
     ```
 ```xml
 #'

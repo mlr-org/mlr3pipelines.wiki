@@ -57,11 +57,14 @@ comments are in `<!-- -->`.
     #' The output is the <!-- describe how the output is computed,
     #' during train and predict -->
     ```
-2. inheritance
+2. inheritance, with minimal change
     ```xml
     #' Input and output channels are inherited from [`PipeOpTaskPreproc`]
     #' <!-- Don't mention PipeOpTaskPreprocSimple because it does not
     #'   introduce any changes to channels! -->
+    #' <!--optional, if applicable: --> Instead of a [`Task`][mlr3::Task],
+    #' a [`TaskClassif`][mlr3::TaskClassif] is used as input and output
+    #' during training and prediction.
     #'
     #' The output is the <!-- describe how the output is computed,
     #' during train and predict -->

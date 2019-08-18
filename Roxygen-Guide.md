@@ -42,6 +42,15 @@ comments are in `<!-- -->`.
 #'   hyperparameter settings that would otherwise be set during
 #'   construction. Default `list()`.
 #'
+#' @section Input and Output Channels:
+#' [`PipeOpClassName`] has one input channel named `"input"`,
+#' taking a [`Task`][mlr3::Task] during training and prediction.
+#'
+#' [`PipeOpClassName`] has multiple output channels depending on the
+#' `outnum` construction argument, named `"output1"`, `"output2"`, ...;
+#' producing `NULL` during training and a [`Prediction`][mlr3::Prediction]
+#' during prediction.
+#'
 #' @section State:
 ```
 1. no state, no inheritance
@@ -148,6 +157,7 @@ Some `mlr3pipelines` specific rules when documenting `PipeOp`s:
 * `@section Internals:` documents behaviour relevant mostly for development or very technical edge-case behaviour
 * `@section State:` documents the `$state` slot of a `PipeOp`. Should either be ``The `$state` is left empty (`list()`).`` or ``The `$state` is set to a named `list` with these members:``, followed by the members in [slot description format](#slot-description-format).
 * `@section Parameters:` documents the `$param_set`, in [slot description format](#slot-description-format).
+* `@section Input and Output Channels:` documents the input and output channels (types, numbers, training, predict).
 * `@name` should always correspond to `mlr_pipeops_<id>`, where `<id>` is the key of the `mlr_pipeops`-dictionary by which the `PipeOp` can be constructed. For most `PipeOp`s this should also be the default ID.
 
 ## Roxygen Guide Amendments

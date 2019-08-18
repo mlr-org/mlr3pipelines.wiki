@@ -43,13 +43,24 @@ comments are in `<!-- -->`.
 #'   construction. Default `list()`.
 #'
 #' @section Input and Output Channels:
-#' [`PipeOpClassName`] has one input channel named `"input"`,
-#' taking a [`Task`][mlr3::Task] during training and prediction.
-#'
-#' [`PipeOpClassName`] has multiple output channels depending on the
-#' `outnum` construction argument, named `"output1"`, `"output2"`, ...;
-#' producing `NULL` during training and a [`Prediction`][mlr3::Prediction]
-#' during prediction.
+```
+1. no inheritance, or behaviour different from inheritance:
+    ```r
+    #' [`PipeOpClassName`] has one input channel named `"input"`,
+    #' taking a [`Task`][mlr3::Task] during training and prediction.
+    #'
+    #' [`PipeOpClassName`] has multiple output channels depending on the
+    #' `outnum` construction argument, named `"output1"`, `"output2"`, ...;
+    #' producing `NULL` during training and a [`Prediction`][mlr3::Prediction]
+    #' during prediction.
+    ```
+2. inheritance
+    ```r
+    #' Input and output channels are inherited from [`PipeOpTaskPreproc`]
+    #' <!-- Don't mention PipeOpTaskPreprocSimple because it does not
+    #'   introduce any changes to channels! -->
+    ```
+```r
 #'
 #' @section State:
 ```
